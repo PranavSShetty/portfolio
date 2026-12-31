@@ -125,11 +125,11 @@ function TransformerLab() {
             metalness={0.9}
             clearcoat={1.0}
             clearcoatRoughness={0.1}
-            color="#00ffff"
+            color="#f59e0b"
             transparent
-            opacity={0.4}
+            opacity={0.35}
           />
-          <Edges scale={1} threshold={15} color="#00ffff" />
+          <Edges scale={1} threshold={15} color="#fbbf24" />
         </mesh>
       </Float>
 
@@ -137,7 +137,7 @@ function TransformerLab() {
       {networkData.inputLayer.map((pos, i) => (
         <mesh key={`in-${i}`} position={pos}>
           <sphereGeometry args={[0.12, 16, 16]} />
-          <meshBasicMaterial color="#00ffff" />
+          <meshBasicMaterial color="#fbbf24" />
         </mesh>
       ))}
 
@@ -145,7 +145,7 @@ function TransformerLab() {
       {networkData.hiddenLayer.map((pos, i) => (
         <mesh key={`hid-${i}`} position={pos}>
           <sphereGeometry args={[0.1, 16, 16]} />
-          <meshBasicMaterial color="#00aaff" />
+          <meshBasicMaterial color="#94a3b8" />
         </mesh>
       ))}
 
@@ -153,7 +153,7 @@ function TransformerLab() {
       {networkData.outputLayer.map((pos, i) => (
         <mesh key={`out-${i}`} position={pos}>
           <sphereGeometry args={[0.12, 16, 16]} />
-          <meshBasicMaterial color="#ffffff" />
+          <meshBasicMaterial color="#f8fafc" />
         </mesh>
       ))}
 
@@ -162,7 +162,7 @@ function TransformerLab() {
         <Line 
           key={`line-${i}`}
           points={[start, end]}
-          color={i % 2 === 0 ? "#00ffff" : "#0055ff"}
+          color={i % 2 === 0 ? "#f59e0b" : "#64748b"}
           lineWidth={1}
           opacity={0.3}
           transparent
@@ -268,8 +268,8 @@ function AdversarialVault() {
       </group>
 
       {/* Holographic Hacker Console/Overlay */}
-      <Html position={[0, -2, 2]} distanceFactor={8} transform occlude="blending">
-        <div className="bg-black/85 border border-red-500/50 p-4 rounded-lg font-mono text-[9px] w-64 shadow-[0_0_20px_rgba(255,0,0,0.3)] select-none">
+      <Html position={[0, -2, 2]} distanceFactor={8} transform occlude="blending" pointerEvents="none">
+        <div className="bg-[#0c0d10]/95 border border-rose-500/40 p-4 rounded-lg font-mono text-[9px] w-64 select-none">
           <div className="flex justify-between border-b border-red-500/30 pb-1 mb-2 text-red-500 font-bold">
             <span>OPERATIVE ACCESS // TERMINAL</span>
             <span className="animate-pulse">● ACTIVE_ATTACK</span>
@@ -556,8 +556,8 @@ function ForensicsLab() {
       ))}
 
       {/* Holographic forensics console */}
-      <Html position={[0, -2.5, 2]} distanceFactor={8} transform occlude="blending">
-        <div className="bg-black/85 border border-orange-500/50 p-4 rounded-lg font-mono text-[9px] w-64 shadow-[0_0_20px_rgba(255,140,0,0.3)] select-none">
+      <Html position={[0, -2.5, 2]} distanceFactor={8} transform occlude="blending" pointerEvents="none">
+        <div className="bg-[#0c0d10]/95 border border-orange-500/40 p-4 rounded-lg font-mono text-[9px] w-64 select-none">
           <div className="flex justify-between border-b border-orange-500/30 pb-1 mb-2 text-orange-500 font-bold">
             <span>ONYX_FORENSICS // SCANNER</span>
             <span className="animate-pulse">● ANALYZING</span>
@@ -661,7 +661,7 @@ function RoboticGate({ open }: { open: boolean }) {
   const leftGateRef = useRef<THREE.Group>(null);
   const rightGateRef = useRef<THREE.Group>(null);
   const lockRef = useRef<THREE.Group>(null);
-  const [cyanGlowColor, setCyanGlowColor] = useState("#00ffff");
+  const [cyanGlowColor, setCyanGlowColor] = useState("#f59e0b");
 
   useEffect(() => {
     if (open && leftGateRef.current && rightGateRef.current && lockRef.current) {
@@ -673,7 +673,7 @@ function RoboticGate({ open }: { open: boolean }) {
       });
 
       // 2. Change central cyber key glow to success green
-      setCyanGlowColor("#00ff44");
+      setCyanGlowColor("#10b981");
 
       // 3. Shrink lock core into the gateway
       gsap.to(lockRef.current.scale, {
@@ -717,7 +717,7 @@ function RoboticGate({ open }: { open: boolean }) {
         <mesh position={[0, 0, 0]}>
           <boxGeometry args={[3.4, 4.8, 0.25]} />
           <meshStandardMaterial color="#1a222a" roughness={0.4} metalness={0.7} />
-          <Edges scale={1} threshold={15} color="#00ffff" />
+          <Edges scale={1} threshold={15} color="#94a3b8" />
         </mesh>
         
         <mesh position={[0.7, 2.2, 0.15]} rotation={[0, 0, -Math.PI / 4]}>
@@ -732,13 +732,13 @@ function RoboticGate({ open }: { open: boolean }) {
         <mesh position={[-1.6, 0, 0.2]}>
           <cylinderGeometry args={[0.22, 0.22, 4.6, 16]} />
           <meshStandardMaterial color="#4f5d6b" roughness={0.15} metalness={0.9} />
-          <Edges scale={1.02} threshold={15} color="#00ffff" />
+          <Edges scale={1.02} threshold={15} color="#f59e0b" />
         </mesh>
 
         <mesh position={[-1.8, 0, 0.2]}>
           <boxGeometry args={[0.6, 0.8, 0.7]} />
           <meshStandardMaterial color="#2a333d" roughness={0.3} metalness={0.8} />
-          <Edges scale={1.02} threshold={15} color="#00ffff" />
+          <Edges scale={1.02} threshold={15} color="#f59e0b" />
         </mesh>
         
         <mesh position={[-1.6, 1.2, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
@@ -756,7 +756,7 @@ function RoboticGate({ open }: { open: boolean }) {
         <mesh position={[0, 0, 0]}>
           <boxGeometry args={[3.4, 4.8, 0.25]} />
           <meshStandardMaterial color="#1a222a" roughness={0.4} metalness={0.7} />
-          <Edges scale={1} threshold={15} color="#00ffff" />
+          <Edges scale={1} threshold={15} color="#94a3b8" />
         </mesh>
 
         <mesh position={[-0.7, 2.2, 0.15]} rotation={[0, 0, Math.PI / 4]}>
@@ -771,13 +771,13 @@ function RoboticGate({ open }: { open: boolean }) {
         <mesh position={[1.6, 0, 0.2]}>
           <cylinderGeometry args={[0.22, 0.22, 4.6, 16]} />
           <meshStandardMaterial color="#4f5d6b" roughness={0.15} metalness={0.9} />
-          <Edges scale={1.02} threshold={15} color="#00ffff" />
+          <Edges scale={1.02} threshold={15} color="#f59e0b" />
         </mesh>
 
         <mesh position={[1.8, 0, 0.2]}>
           <boxGeometry args={[0.6, 0.8, 0.7]} />
           <meshStandardMaterial color="#2a333d" roughness={0.3} metalness={0.8} />
-          <Edges scale={1.02} threshold={15} color="#00ffff" />
+          <Edges scale={1.02} threshold={15} color="#f59e0b" />
         </mesh>
 
         <mesh position={[1.6, 1.2, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
@@ -811,7 +811,7 @@ function RoboticGate({ open }: { open: boolean }) {
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.7, 0.7, 0.35, 32]} />
           <meshStandardMaterial color="#2d3741" roughness={0.3} metalness={0.8} />
-          <Edges scale={1.02} threshold={15} color="#00ffff" />
+          <Edges scale={1.02} threshold={15} color="#f59e0b" />
         </mesh>
 
         {Array.from({ length: 8 }).map((_, i) => {
@@ -831,7 +831,7 @@ function RoboticGate({ open }: { open: boolean }) {
         <mesh position={[0, 0, 0.1]} rotation={[Math.PI / 2, 0, 0]}>
           <sphereGeometry args={[0.42, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
           <meshStandardMaterial color="#7f8c8d" metalness={0.9} roughness={0.15} />
-          <Edges scale={1.02} threshold={15} color="#00ffff" />
+          <Edges scale={1.02} threshold={15} color="#f59e0b" />
         </mesh>
 
         <mesh position={[0, 0, 0.22]} rotation={[Math.PI / 2, 0, 0]}>
@@ -900,10 +900,10 @@ export default function Experience({ gateOpen = false }: { gateOpen?: boolean })
       <SpaceEmbers />
 
       <EffectComposer multisampling={0}>
-        <Bloom luminanceThreshold={0.2} mipmapBlur intensity={1.5} />
+        <Bloom luminanceThreshold={0.75} mipmapBlur intensity={0.35} />
         <ChromaticAberration
           blendFunction={BlendFunction.NORMAL}
-          offset={new THREE.Vector2(0.002, 0.002)}
+          offset={new THREE.Vector2(0.001, 0.001)}
           radialModulation={false}
           modulationOffset={0}
         />
@@ -917,7 +917,7 @@ export default function Experience({ gateOpen = false }: { gateOpen?: boolean })
         />
       </EffectComposer>
       
-      <pointLight position={[0, 0, 10]} intensity={1.5} color="#00ffff" />
+      <pointLight position={[0, 0, 10]} intensity={1.1} color="#e2e8f0" />
     </>
   );
 }

@@ -35,8 +35,8 @@ const fragmentShader = `
   uniform float uMorphProgress;
   
   void main() {
-    // Cyan Synaptic Glow (AI)
-    vec3 colorA = vec3(0.0, 1.0, 1.0);
+    // Warm Amber Glow (AI)
+    vec3 colorA = vec3(0.96, 0.62, 0.04);
     
     // Crimson Glitch-Hex (Security)
     vec3 colorB = vec3(1.0, 0.0, 0.2);
